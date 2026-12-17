@@ -136,6 +136,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;filter:satu
 
 <div id="menu">
   <div id="fx"></div>
+  <div id="verTag" style="position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.7rem;color:#fff;opacity:.75;pointer-events:none;z-index:2">Versi 2.1 · soalan mudah (3 pilihan)</div>
   <div class="logo">PENGEMBALA<br><span>RUN</span></div>
   <div class="mstats"><span>☁️ <b id="mCoin">0</b></span><span>🏆 <b id="mBest">0</b> m</span></div>
   <canvas id="pv" width="340" height="300"></canvas>
@@ -254,16 +255,16 @@ const BIO = [
   { nama:'Gurun', sky:['#0a9ef0','#ffd27a'], ground:['#ffb12e','#e46b1e'], road:'#e07a2a', mount:'#e0622a', deco:['cactus','rockS','cactus','bush'] }
 ];
 const QUESTIONS = [
-  { q:"Di mana budak pengembala menjaga biri-biri?", o:["Di kaki bukit","Di pasar","Di dalam hutan lebat","Di tepi laut"], a:0, e:"Budak itu menjaga kambing biri-biri di kaki sebuah bukit." },
-  { q:"Apakah jeritan pertama budak itu?", o:["Tolong! Ada ular!","Serigala! Serigala!","Api! Api!","Pencuri! Pencuri!"], a:1, e:"Dia menjerit \"Serigala! Serigala!\" walaupun tiada serigala." },
-  { q:"Mengapa budak itu menjerit pertama kali?", o:["Dia melihat serigala sebenar","Dia berasa bosan","Penduduk menyuruhnya","Dia takut kepada kambing"], a:1, e:"Dia berasa bosan lalu mahu mempermainkan penduduk kampung." },
-  { q:"Apa yang penduduk kampung dapati apabila sampai di bukit?", o:["Serigala yang besar","Biri-biri yang hilang","Tiada serigala","Seekor anjing liar"], a:2, e:"Tiada serigala di situ. Mereka telah tertipu." },
-  { q:"Apakah yang budak itu lakukan selepas penduduk pulang?", o:["Berhenti menipu","Meminta maaf kepada biri-biri","Mengulangi perbuatan itu","Pindah ke kampung lain"], a:2, e:"Dia mengulanginya beberapa kali, sehingga penduduk mula tidak mempercayainya." },
-  { q:"Apa yang berlaku kepada kepercayaan penduduk kampung terhadap budak itu?", o:["Bertambah","Hilang sedikit demi sedikit","Kekal sama","Tidak pernah wujud"], a:1, e:"Setiap penipuan membuat penduduk semakin tidak percaya kepadanya." },
-  { q:"Apabila serigala sebenar datang, apa yang berlaku?", o:["Penduduk segera datang membantu","Budak itu menghalau serigala sendirian","Tiada siapa datang walaupun dia meminta tolong","Serigala pergi dengan sendirinya"], a:2, e:"Kerana sudah berkali-kali menipu, tiada siapa mempercayai jeritannya." },
-  { q:"Apakah akibat kepada biri-biri?", o:["Semuanya selamat","Ramai yang dimakan serigala","Pulang ke kampung sendiri","Dijual di pasar"], a:1, e:"Serigala memakan banyak biri-biri kerana tiada siapa datang membantu." },
-  { q:"Apakah pengajaran utama kisah ini?", o:["Serigala tidak berbahaya","Kambing biri-biri perlu dijaga di rumah","Orang yang kerap berbohong tidak dipercayai walaupun bercakap benar","Penduduk kampung tidak perlu bersiap sedia"], a:2, e:"Berbohong boleh menghilangkan kepercayaan orang lain terhadap kita." },
-  { q:"Apakah sikap yang sepatutnya kita tunjukkan?", o:["Sentiasa bercakap benar","Menipu untuk suka-suka","Mempermainkan orang lain","Meninggalkan tugas tanpa sebab"], a:0, e:"Bercakap benar membuat orang lain sentiasa mempercayai kita." }
+  { q: "Di mana budak itu menjaga biri-biri?", o: ["Di kaki bukit", "Di pasar", "Di dalam kereta"], a: 0, e: "Budak itu menjaga biri-biri di kaki bukit." },
+  { q: "Apa jeritan budak itu?", o: ["Tolong! Ada ular!", "Serigala! Serigala!", "Api! Api!"], a: 1, e: "Dia menjerit \"Serigala! Serigala!\" walaupun tiada serigala." },
+  { q: "Kenapa pengembala menjerit pada kali yang pertama?", o: ["Dia nampak serigala betul", "Dia nak makan", "Dia rasa bosan"], a: 2, e: "Dia rasa bosan, jadi dia mahu mempermainkan penduduk kampung." },
+  { q: "Apa yang penduduk kampung jumpa di bukit?", o: ["Serigala yang besar", "Tiada serigala", "Biri-biri yang hilang"], a: 1, e: "Tiada serigala di bukit. Penduduk kampung tertipu." },
+  { q: "Lepas penduduk balik, apa yang budak itu buat?", o: ["Dia berhenti menjerit", "Dia menjerit lagi", "Dia tidur"], a: 1, e: "Dia tidak berhenti menipu, malah menjerit lagi." },
+  { q: "Penduduk kampung jadi bagaimana kepada budak itu?", o: ["Sayang sangat", "Lagi percaya", "Tidak percaya lagi"], a: 2, e: "Penduduk kampung sudah tidak percaya kepada budak itu." },
+  { q: "Bila serigala betul datang, siapa datang menolong?", o: ["Semua penduduk datang", "Tiada siapa datang", "Ibu bapa datang"], a: 1, e: "Tiada siapa datang, kerana penduduk sudah tidak percaya." },
+  { q: "Apa jadi kepada biri-biri?", o: ["Ada yang dimakan serigala", "Semuanya selamat", "Semuanya balik ke rumah"], a: 0, e: "Serigala memakan sebahagian biri-biri." },
+  { q: "Apa pengajaran kisah ini?", o: ["Jangan menipu, orang tak akan percaya kita", "Serigala itu baik", "Biri-biri tidak perlu dijaga"], a: 0, e: "Jika kita sering menipu, orang tidak akan percaya walaupun kita bercakap benar." },
+  { q: "Sikap mana yang baik?", o: ["Suka menipu", "Suka mengusik orang", "Bercakap perkara yang benar"], a: 2, e: "Sikap yang baik ialah sentiasa bercakap perkara yang benar." }
 ];
 const LW = 1.2, PZ = 3.9, CAM_H = 4.4, SPAWN = 60, ROW_GAP = 8.5;
 
